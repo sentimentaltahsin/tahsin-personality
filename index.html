@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#102342">
+<meta name="description" content="Tahsin Personality — বাংলা ব্যক্তিত্ব অনুধাবন মূল্যায়ন">
+<title>Tahsin Personality | ব্যক্তিত্ব মূল্যায়ন</title>
+<style>
+:root{--navy:#102342;--blue:#3478df;--pale:#eef4ff;--ink:#17243a;--muted:#66758d;--line:#dce5f2;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:#f4f7fc;color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans Bengali","Hind Siliguri",sans-serif}
+button,input{font:inherit}.wrap{max-width:900px;margin:auto;padding:22px 16px 60px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:24px}
+.brand{font-weight:850;letter-spacing:.4px;color:var(--navy);font-size:19px}.brand small{display:block;font-size:10px;letter-spacing:2px;color:var(--blue);font-weight:700}
+.pill{border:1px solid #c9d9f3;color:#285a9e;background:#edf4ff;padding:7px 11px;border-radius:30px;font-size:12px;font-weight:700}
+.hero{background:linear-gradient(135deg,#102342,#1c457b);color:white;border-radius:24px;padding:32px 26px;margin-bottom:18px;box-shadow:0 15px 35px #19345c20}
+.eyebrow{font-size:11px;letter-spacing:2px;color:#a9c9ff;font-weight:800}.hero h1{font-size:clamp(28px,6vw,44px);line-height:1.18;margin:12px 0}.hero p{color:#d9e5f7;line-height:1.8;margin:0;max-width:650px}
+.panel{background:white;border:1px solid var(--line);border-radius:20px;padding:22px;margin:16px 0;box-shadow:0 6px 24px #18345c08}
+h2{margin:0 0 10px;color:var(--navy);font-size:21px}.sub{color:var(--muted);line-height:1.7;font-size:14px}
+label.field{display:block;font-size:14px;font-weight:750;margin:18px 0 8px}
+input[type=text]{width:100%;padding:14px 15px;border:1px solid #cbd7e8;border-radius:12px;outline:none;background:#fbfdff}
+input[type=text]:focus{border-color:var(--blue);box-shadow:0 0 0 3px #3478df18}
+.btn{border:0;background:var(--blue);color:white;padding:13px 19px;border-radius:12px;font-weight:800;cursor:pointer;box-shadow:0 7px 18px #3478df30}
+.btn.secondary{background:#edf3fc;color:#214b83;box-shadow:none;border:1px solid #d4e0f1}.btn:disabled{opacity:.4;cursor:not-allowed}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.progress{height:8px;background:#e8eef8;border-radius:20px;overflow:hidden;margin:12px 0 20px}.progress span{display:block;height:100%;background:var(--blue);width:0;transition:.2s}
+.qhead{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;font-weight:750}
+.question{font-size:19px;font-weight:800;line-height:1.6;margin:15px 0}
+.choices{display:grid;gap:9px}.choice{display:flex;gap:10px;align-items:center;border:1px solid var(--line);padding:12px;border-radius:12px;cursor:pointer;line-height:1.5}
+.choice:has(input:checked){border-color:var(--blue);background:#f0f6ff}.choice input{accent-color:var(--blue);width:18px;height:18px;flex:none}
+.hidden{display:none!important}
+.trait{margin:16px 0}.traittop{display:flex;justify-content:space-between;gap:12px;font-weight:750;font-size:14px}.bar{height:10px;background:#eaf0f8;border-radius:20px;overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;background:linear-gradient(90deg,#4e8df0,#173e77);border-radius:20px}
+.resultTitle{font-size:clamp(25px,5vw,34px);color:var(--navy);margin:7px 0}.resultbox{background:linear-gradient(145deg,#f0f5ff,#fff);border:1px solid #d8e5f8;padding:18px;border-radius:16px}
+.certificate{background:#f8fbff;border:7px double #477fd0;padding:clamp(18px,4vw,36px);position:relative;text-align:center;margin-top:18px;color:#162b4c}
+.certificate:before{content:"";position:absolute;inset:7px;border:1px solid #b7ccef;pointer-events:none}
+.certinner{position:relative;z-index:1}.cert-kicker{font-size:11px;letter-spacing:2px;font-weight:900;color:#376cb4}.certificate h2{font-family:Georgia,serif;font-size:clamp(24px,5vw,38px);letter-spacing:1px;margin:16px 0 6px}
+.cert-name{font-family:Georgia,serif;font-style:italic;font-size:clamp(27px,6vw,43px);border-bottom:1px solid #6090d1;padding:9px 4px 12px;margin:16px auto;max-width:650px;overflow-wrap:anywhere}
+.cert-type{font-size:clamp(18px,4vw,25px);font-weight:900;color:#2865b5;margin:10px 0}
+.scorebox{display:inline-block;background:#e5efff;border:1px solid #78a3e7;border-radius:10px;padding:12px 20px;font-weight:850;margin:10px}
+.certfoot{display:flex;justify-content:space-between;gap:15px;margin-top:34px;text-align:left;font-size:12px;font-weight:800}.seal{width:70px;height:70px;border:4px double #3675ce;border-radius:50%;display:grid;place-items:center;margin:auto;color:#2865b5;font-weight:900;background:#edf4ff}
+.note{font-size:12px;color:var(--muted);line-height:1.7}
+footer{text-align:center;color:#8290a5;font-size:11px;margin-top:28px}
+@media(max-width:560px){.wrap{padding:14px 12px 40px}.hero{padding:25px 20px}.panel{padding:17px}.certfoot{font-size:10px}.seal{width:58px;height:58px}}
+@media print{
+ @page{size:A4 landscape;margin:10mm}
+ body{background:white}.wrap{max-width:none;padding:0}.no-print,header,.hero,#intro,#quiz,.result-heading,.report,.note,footer{display:none!important}
+ #result{display:block!important}.panel{border:0;box-shadow:none;padding:0;margin:0}
+ .certificate{margin:0;min-height:180mm;padding:18mm 12mm;break-inside:avoid}
+ .certificate h2{font-size:34px}.cert-name{font-size:40px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div class="brand">TAHSIN PERSONALITY<small>PERSONALITY INSIGHT</small></div><span class="pill">বাংলা মূল্যায়ন</span></header>
+<section class="hero">
+ <div class="eyebrow">SELF-DISCOVERY · PERSONALITY INSIGHT</div>
+ <h1>নিজেকে একটু গভীরভাবে চিনুন।</h1>
+ <p>দৈনন্দিন পরিস্থিতি নিয়ে ২৫টি সহজ প্রশ্নের উত্তর দিন। আপনার উত্তর থেকে পাঁচটি ব্যক্তিত্বের বৈশিষ্ট্যের একটি অনানুষ্ঠানিক প্রোফাইল ও ব্যক্তিগত সার্টিফিকেট তৈরি হবে।</p>
+</section>
+<section id="intro" class="panel">
+ <h2>শুরু করার আগে</h2>
+ <p class="sub">এটি আত্ম-অনুধাবনের জন্য তৈরি একটি মনোবিজ্ঞান-অনুপ্রাণিত প্রশ্নমালা। এখানে সঠিক বা ভুল উত্তর নেই। অন্যকে খুশি করার মতো উত্তর নয়—সাধারণত আপনি যেভাবে আচরণ করেন, সেটিই বেছে নিন।</p>
+ <label class="field" for="participant">আপনার পুরো নাম লিখুন</label>
+ <input id="participant" type="text" maxlength="70" placeholder="যেমন: Mohammad Tahsin" autocomplete="name">
+ <p class="note">আপনার নাম শুধু এই ব্রাউজারেই ফলাফল ও সার্টিফিকেটে দেখানো হবে। উত্তর কোনো সার্ভারে পাঠানো হয় না।</p>
+ <div class="actions"><button class="btn" id="start">মূল্যায়ন শুরু করুন →</button></div>
+</section>
+<section id="quiz" class="panel hidden">
+ <div class="qhead"><span id="sectionName">দায়িত্ববোধ</span><span id="counter">১ / ২৫</span></div>
+ <div class="progress"><span id="progress"></span></div>
+ <div class="question" id="prompt"></div>
+ <div class="choices" id="choices"></div>
+ <div class="actions"><button class="btn secondary" id="prev">← আগের প্রশ্ন</button><button class="btn" id="next" disabled>পরের প্রশ্ন →</button></div>
+</section>
+<section id="result" class="hidden">
+ <div class="panel result-heading">
+  <span class="pill">আপনার মূল্যায়ন সম্পন্ন</span>
+  <h2 class="resultTitle" id="headline"></h2>
+  <p class="sub" id="summary"></p>
+ </div>
+ <div class="panel report">
+  <h2>আপনার ব্যক্তিত্বের প্রোফাইল</h2>
+  <p class="sub">প্রতিটি স্কোর আপনার দেওয়া উত্তরের ভিত্তিতে তৈরি একটি অনানুষ্ঠানিক সূচক।</p>
+  <div id="traitBars"></div>
+  <div class="resultbox"><b>আপনার উল্লেখযোগ্য দিক</b><p id="strength" class="sub"></p><b>আরও চর্চা করতে পারেন</b><p id="growth" class="sub"></p></div>
+ </div>
+ <div class="panel">
+  <div class="no-print"><h2>আপনার সার্টিফিকেট</h2><p class="sub">নিচের বোতামে চাপ দিয়ে প্রিন্ট মেনু থেকে “Save as PDF” নির্বাচন করুন।</p></div>
+  <div class="certificate" id="certificate">
+   <div class="certinner">
+    <div class="cert-kicker">TAHSIN PERSONALITY · PERSONAL INSIGHT</div>
+    <h2>ব্যক্তিত্ব অনুধাবন সনদ</h2>
+    <div class="cert-kicker">CERTIFICATE OF PERSONALITY INSIGHT</div>
+    <p>এই সনদটি প্রদান করা হলো</p>
+    <div class="cert-name" id="certName"></div>
+    <p>আপনার উত্তরের ভিত্তিতে উল্লেখযোগ্য ব্যক্তিত্বের বৈশিষ্ট্য:</p>
+    <div class="cert-type" id="certType"></div>
+    <div class="scorebox">সামগ্রিক প্রোফাইল স্কোর · <span id="overall"></span>/100</div>
+    <p id="certDescription"></p>
+    <div class="certfoot">
+     <div><div style="border-top:1px solid #477fd0;padding-top:8px">TAHSIN PERSONALITY</div><small>ASSESSMENT PLATFORM</small></div>
+     <div class="seal">TP<br><small style="font-size:7px">SEAL</small></div>
+     <div style="text-align:right"><div style="border-top:1px solid #477fd0;padding-top:8px">Hridoy Ahmed Tahsin</div><small>ASSESSMENT AUTHORIZER</small></div>
+    </div>
+    <p class="note" style="margin-top:22px">ইস্যুর তারিখ: <span id="issueDate"></span> · Certificate ID: <span id="certId"></span></p>
+    <p class="note">এই সনদটি স্ব-অনুধাবনমূলক অনলাইন প্রশ্নমালার ফল; এটি ক্লিনিক্যাল সাইকোলজিক্যাল পরীক্ষা বা রোগনির্ণয় নয়।</p>
+   </div>
+  </div>
+  <div class="actions no-print"><button class="btn" onclick="window.print()">সার্টিফিকেট PDF হিসেবে সংরক্ষণ করুন</button><button class="btn secondary" id="restart">আবার পরীক্ষা দিন</button></div>
+ </div>
+</section>
+<footer>TAHSIN PERSONALITY · Hridoy Ahmed Tahsin · Self-reflection, not diagnosis</footer>
+</div>
+<script>
+const scale=[
+ {label:"একদমই আমার মতো নয়",v:1},{label:"কিছুটা আমার মতো নয়",v:2},{label:"মাঝামাঝি / নিশ্চিত নই",v:3},{label:"অনেকটাই আমার মতো",v:4},{label:"পুরোপুরি আমার মতো",v:5}
+];
+const traits=[
+ {key:"responsibility",name:"দায়িত্ববোধ",en:"Conscientiousness",desc:"পরিকল্পনা, দায়িত্ব পালন ও কাজ শেষ করার প্রবণতা।",high:"আপনি সাধারণত পরিকল্পনা মেনে চলা, প্রতিশ্রুতি রাখা এবং কাজ শেষ করার দিকে মনোযোগী।",low:"কাজের পরিকল্পনা, অগ্রাধিকার ঠিক করা বা ধারাবাহিকতা ধরে রাখার কৌশল চর্চা করতে পারেন।"},
+ {key:"openness",name:"সৃজনশীলতা ও নতুন চিন্তা",en:"Openness",desc:"নতুন ধারণা, কৌতূহল ও ভিন্ন অভিজ্ঞতার প্রতি আগ্রহ।",high:"নতুন ধারণা, শেখা ও ভিন্ন দৃষ্টিভঙ্গি অনুসন্ধানে আপনার আগ্রহ তুলনামূলক বেশি।",low:"নতুন অভিজ্ঞতা বা ভিন্ন পদ্ধতি ধীরে ধীরে পরীক্ষা করে দেখতে পারেন।"},
+ {key:"emotion",name:"আবেগ সামলানোর প্রবণতা",en:"Emotional steadiness",desc:"চাপের সময় আবেগ সামলানো ও স্থির থাকার স্ব-প্রতিবেদিত প্রবণতা।",high:"চাপের মুহূর্তে থেমে ভাবা এবং আবেগ সামলে পরিস্থিতি দেখার প্রবণতা আপনার উত্তরে বেশি দেখা গেছে।",low:"চাপের সময় বিরতি নেওয়া, অনুভূতি চিহ্নিত করা ও সহায়তা চাওয়ার অভ্যাস উপকারী হতে পারে।"},
+ {key:"cooperation",name:"সহযোগিতা ও সহমর্মিতা",en:"Agreeableness",desc:"অন্যের কথা শোনা, সহযোগিতা ও সহমর্মিতার প্রবণতা।",high:"অন্যের দৃষ্টিভঙ্গি বোঝা, সহযোগিতা করা ও সম্পর্কের যত্ন নেওয়া আপনার উত্তরে স্পষ্ট।",low:"অন্যের কথা মনোযোগ দিয়ে শোনা ও মতভেদে পারস্পরিক বোঝাপড়া চর্চা করতে পারেন।"},
+ {key:"social",name:"সামাজিকতা",en:"Extraversion",desc:"সামাজিক পরিবেশে স্বাচ্ছন্দ্য ও মানুষের সঙ্গে যোগাযোগের প্রবণতা।",high:"মানুষের সঙ্গে যোগাযোগ ও দলীয় পরিবেশে অংশ নেওয়ার আগ্রহ আপনার উত্তরে তুলনামূলক বেশি।",low:"আপনি হয়তো ছোট পরিসর বা একান্ত সময়ে বেশি স্বাচ্ছন্দ্য বোধ করেন; এটিও স্বাভাবিক ব্যক্তিগত পার্থক্য।"}
+];
+const questions=[
+ ["responsibility","আমি কোনো কাজের প্রতিশ্রুতি দিলে তা শেষ করার চেষ্টা করি।",false],
+ ["responsibility","কাজের সময়সীমা থাকলে আমি আগে থেকেই পরিকল্পনা করি।",false],
+ ["responsibility","গুরুত্বপূর্ণ কাজ থাকলেও আমি প্রায়ই শেষ মুহূর্ত পর্যন্ত ফেলে রাখি।",true],
+ ["responsibility","নিজের ভুল হলে দায় স্বীকার করতে আমার অসুবিধা হয় না।",false],
+ ["responsibility","কাজের ছোটখাটো বিষয়ও গুছিয়ে রাখতে আমি পছন্দ করি।",false],
+ ["openness","কোনো বিষয়ের প্রচলিত ধারণার বাইরে গিয়ে ভাবতে আমার ভালো লাগে।",false],
+ ["openness","নতুন দক্ষতা শেখার সুযোগ পেলে আমি আগ্রহী হই।",false],
+ ["openness","অপরিচিত কোনো ধারণা শুনলে তা জানার চেষ্টা করি।",false],
+ ["openness","আমি সাধারণত নতুন পদ্ধতি পরীক্ষা না করে পুরোনোটিই আঁকড়ে থাকি।",true],
+ ["openness","গল্প, শিল্প, বিজ্ঞান বা সংস্কৃতির নতুন দিক জানতে আমার কৌতূহল হয়।",false],
+ ["emotion","চাপের মুহূর্তে সিদ্ধান্ত নেওয়ার আগে নিজেকে শান্ত করার চেষ্টা করি।",false],
+ ["emotion","কেউ সমালোচনা করলে আমি অনেকক্ষণ তা নিয়ে অস্থির থাকি।",true],
+ ["emotion","পরিকল্পনা হঠাৎ বদলে গেলে আমি পরিস্থিতির সঙ্গে মানিয়ে নিতে পারি।",false],
+ ["emotion","রাগ হলে সঙ্গে সঙ্গে প্রতিক্রিয়া না দিয়ে একটু সময় নিতে পারি।",false],
+ ["emotion","ছোট কোনো সমস্যা আমার পুরো দিনের মেজাজ নষ্ট করে দেয়।",true],
+ ["cooperation","কেউ সমস্যায় পড়লে তার কথা মন দিয়ে শুনি।",false],
+ ["cooperation","দলীয় কাজে অন্যদের মতামতকে গুরুত্ব দিই।",false],
+ ["cooperation","মতভেদ হলে অন্যের দৃষ্টিভঙ্গি বোঝার চেষ্টা করি।",false],
+ ["cooperation","নিজের সুবিধার জন্য অন্যের অসুবিধা উপেক্ষা করা আমার কাছে স্বাভাবিক।",true],
+ ["cooperation","প্রয়োজনে নিজের সময় দিয়ে কাউকে সাহায্য করতে রাজি থাকি।",false],
+ ["social","নতুন মানুষের সঙ্গে আলাপ শুরু করতে আমি স্বাচ্ছন্দ্য বোধ করি।",false],
+ ["social","দলীয় আলোচনা বা সামাজিক আয়োজনে অংশ নিতে ভালো লাগে।",false],
+ ["social","অনেক মানুষের সঙ্গে সময় কাটানোর পর আমি সাধারণত আরও প্রাণবন্ত বোধ করি।",false],
+ ["social","অপরিচিত পরিবেশে আমি সাধারণত চুপচাপ থাকি।",true],
+ ["social","নিজের ভাবনা অন্যদের সঙ্গে ভাগ করে নিতে আমার ভালো লাগে।",false]
+];
+let answers=Array(questions.length).fill(null), index=0, participant="";
+const bn=n=>String(n).replace(/\d/g,d=>"০১২৩৪৫৬৭৮৯"[d]);
+const $=id=>document.getElementById(id);
+function show(id){["intro","quiz","result"].forEach(x=>$(x).classList.toggle("hidden",x!==id));}
+$("start").onclick=()=>{
+ participant=$("participant").value.trim();
+ if(!participant){$("participant").focus();alert("অনুগ্রহ করে আপনার নাম লিখুন।");return;}
+ show("quiz");render();
+};
+function render(){
+ const q=questions[index], trait=traits.find(t=>t.key===q[0]);
+ $("sectionName").textContent=trait.name;
+ $("counter").textContent=bn(index+1)+" / "+bn(questions.length);
+ $("progress").style.width=((index+1)/questions.length*100)+"%";
+ $("prompt").textContent=q[1];
+ $("choices").innerHTML="";
+ scale.forEach(s=>{
+  const label=document.createElement("label");label.className="choice";
+  const radio=document.createElement("input");radio.type="radio";radio.name="answer";radio.value=s.v;radio.checked=answers[index]===s.v;
+  radio.onchange=()=>{answers[index]=s.v;$("next").disabled=false;};
+  const span=document.createElement("span");span.textContent=s.label;
+  label.append(radio,span);$("choices").append(label);
+ });
+ $("prev").disabled=index===0;
+ $("next").textContent=index===questions.length-1?"ফলাফল দেখুন →":"পরের প্রশ্ন →";
+ $("next").disabled=answers[index]===null;
+}
+$("prev").onclick=()=>{if(index>0){index--;render();}};
+$("next").onclick=()=>{if(answers[index]===null)return;if(index<questions.length-1){index++;render();}else finish();};
+function finish(){
+ const scores={};
+ traits.forEach(t=>{
+  const qs=questions.map((q,i)=>({q,i})).filter(x=>x.q[0]===t.key);
+  let total=0;qs.forEach(({q,i})=>{let v=answers[i];total+=q[2]?6-v:v;});
+  scores[t.key]=Math.round((total/qs.length-1)*25);
+ });
+ const ordered=[...traits].sort((a,b)=>scores[b.key]-scores[a.key]);
+ const top=ordered[0], second=ordered[1], overall=Math.round(Object.values(scores).reduce((a,b)=>a+b,0)/5);
+ $("headline").textContent="আপনার ব্যক্তিত্বের প্রধান দিক: "+top.name;
+ $("summary").textContent="আপনার উত্তরে "+top.name+" তুলনামূলকভাবে বেশি প্রকাশ পেয়েছে। এর পাশাপাশি "+second.name+"-এর দিকটিও আপনার প্রোফাইলে উল্লেখযোগ্য।";
+ $("traitBars").innerHTML="";
+ traits.forEach(t=>{
+  const div=document.createElement("div");div.className="trait";
+  div.innerHTML='<div class="traittop"><span>'+t.name+' <small style="color:#8190a5;font-weight:500">('+t.en+')</small></span><span>'+bn(scores[t.key])+'/১০০</span></div><div class="bar"><i style="width:'+scores[t.key]+'%"></i></div><p class="note">'+t.desc+'</p>';
+  $("traitBars").append(div);
+ });
+ $("strength").textContent=top.high;
+ $("growth").textContent=ordered[4].low;
+ $("certName").textContent=participant;
+ $("certType").textContent=top.name;
+ $("overall").textContent=bn(overall);
+ $("certDescription").textContent=top.desc;
+ const now=new Date();
+ $("issueDate").textContent=now.toLocaleDateString("bn-BD",{year:"numeric",month:"long",day:"numeric"});
+ $("certId").textContent="TP-"+now.getFullYear()+String(now.getMonth()+1).padStart(2,"0")+String(now.getDate()).padStart(2,"0")+"-"+Math.random().toString(36).slice(2,7).toUpperCase();
+ show("result");window.scrollTo({top:0,behavior:"smooth"});
+}
+$("restart").onclick=()=>{answers=Array(questions.length).fill(null);index=0;participant="";$("participant").value="";show("intro");window.scrollTo({top:0,behavior:"smooth"});};
+</script>
+</body>
+</html>
